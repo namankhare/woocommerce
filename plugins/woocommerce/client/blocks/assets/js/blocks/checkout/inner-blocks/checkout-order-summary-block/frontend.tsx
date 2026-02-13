@@ -11,10 +11,9 @@ import clsx from 'clsx';
 /**
  * Internal dependencies
  */
-import { OrderMetaSlotFill, CheckoutOrderSummaryFill } from './slotfills';
+import { OrderMetaSlotFill } from './slotfills';
 import { useContainerWidthContext } from '../../../../base/context';
 import { FormattedMonetaryAmount } from '../../../../../../packages/components';
-import { FormStepHeading } from '../../form-step';
 
 const FrontendBlock = ( {
 	children,
@@ -48,10 +47,8 @@ const FrontendBlock = ( {
 			: {};
 
 	// Render the summary once here in the block and once in the fill. The fill can be slotted once elsewhere. The fill is only
-	// rendered on small and mobile screens.
 	return (
-		<>
-			<div className={ className }>
+		<div className={ className }>
 				<div
 					className={ clsx(
 						'wc-block-components-checkout-order-summary__title',
@@ -96,30 +93,6 @@ const FrontendBlock = ( {
 					<OrderMetaSlotFill />
 				</div>
 			</div>
-			{ /* Render a second instance of the order summary in a different location for smaller screens
-			This prevents the fill from appearing on desktop before width data is available */ }
-			{ ( isMedium || isSmall || isMobile ) && (
-				<CheckoutOrderSummaryFill>
-					<div
-						className={ `${ className } checkout-order-summary-block-fill-wrapper` }
-					>
-						<FormStepHeading>
-							<>{ __( 'Order summary', 'woocommerce' ) }</>
-						</FormStepHeading>
-						<div className="checkout-order-summary-block-fill">
-							{ children }
-							<div className="wc-block-components-totals-wrapper">
-								<TotalsFooterItem
-									currency={ totalsCurrency }
-									values={ cartTotals }
-								/>
-							</div>
-							<OrderMetaSlotFill />
-						</div>
-					</div>
-				</CheckoutOrderSummaryFill>
-			) }
-		</>
 	);
 };
 
